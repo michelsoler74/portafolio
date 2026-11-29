@@ -180,7 +180,7 @@ export default function AppsShowcase({ showHeader = true }) {
                       rel="noopener noreferrer"
                       className={styles.primaryBtnSm}
                     >
-                      <span>Abrir App</span>
+                      <span>{app.primaryLabel || "Abrir App"}</span>
                       <FaExternalLinkAlt aria-hidden="true" />
                     </a>
                   ) : app.repoUrl ? (
@@ -200,7 +200,19 @@ export default function AppsShowcase({ showHeader = true }) {
                     </Link>
                   )}
 
-                  {app.liveUrl && app.repoUrl && (
+                  {app.secondaryUrl && (
+                    <a
+                      href={app.secondaryUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={styles.secondaryBtnSm}
+                    >
+                      <span>{app.secondaryLabel || "Más info"}</span>
+                      <FaExternalLinkAlt aria-hidden="true" />
+                    </a>
+                  )}
+
+                  {app.liveUrl && app.repoUrl && !app.secondaryUrl && (
                     <a
                       href={app.repoUrl}
                       target="_blank"
