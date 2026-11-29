@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import Head from "next/head";
+import { SITE_INFO, SOCIAL_CHANNELS } from "../lib/portfolio-data";
 import styles from "../styles/Contact.module.css";
 
 export default function Contact() {
@@ -162,33 +163,20 @@ export default function Contact() {
 
         <div className={styles.contactAlternatives}>
           <h2 className={styles.alternativesTitle}>
-            O contáctame directamente:
+            O encuéntrame en {SITE_INFO.brand}:
           </h2>
           <div className={styles.contactLinks}>
-            <a
-              href="https://www.youtube.com/@michelsoler7801"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.contactLink}
-            >
-              YouTube
-            </a>
-            <a
-              href="https://www.twitch.tv/michelsoler74"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.contactLink}
-            >
-              Twitch
-            </a>
-            <a
-              href="https://linkedin.com/in/michel-poisson-6603067b"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.contactLink}
-            >
-              LinkedIn
-            </a>
+            {SOCIAL_CHANNELS.map((channel) => (
+              <a
+                key={channel.id}
+                href={channel.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.contactLink}
+              >
+                {channel.name}
+              </a>
+            ))}
           </div>
         </div>
       </div>

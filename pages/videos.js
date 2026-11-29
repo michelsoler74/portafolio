@@ -93,11 +93,23 @@ export default function Videos() {
     closeVideoModal();
   };
 
+  const formatVideoTitle = (rawTitle, index) => {
+    const fallback = `Experimento IA #${index + 1}`;
+    if (!rawTitle) return fallback;
+    const cleaned = rawTitle
+      .replace(/_[a-z0-9]{5,7}$/i, "")
+      .replace(/[_-]+/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+    if (!cleaned || /^0\s+\d+/.test(cleaned)) return fallback;
+    return cleaned.charAt(0).toUpperCase() + cleaned.slice(1);
+  };
+
   return (
     <div className={styles.container}>
       <Head>
-        <title>Videos | Michel Soler</title>
-        <meta name="description" content="Galería de videos de Michel Soler" />
+        <title>Videos | M-IA Studios · Michel Soler</title>
+        <meta name="description" content="Galería de videos y experimentos IA de M-IA Studios" />
       </Head>
 
       <main className={styles.main}>
@@ -127,16 +139,18 @@ export default function Videos() {
 
         {!loading && !error && videos.length > 0 && (
           <div className={styles.grid}>
-            {videos.map((video) => (
+            {videos.map((video, index) => {
+              const displayTitle = formatVideoTitle(video.title, index);
+              return (
               <div
                 key={video.id}
                 className={styles.videoCard}
-                onClick={() => openVideoModal(video)}
+                onClick={() => openVideoModal({ ...video, title: displayTitle })}
               >
                 <div className={styles.thumbnailContainer}>
                   <img
                     src={video.thumbnail}
-                    alt={video.title}
+                    alt={displayTitle}
                     className={styles.thumbnail}
                   />
                   <div className={styles.playButton}>
@@ -145,9 +159,10 @@ export default function Videos() {
                     </svg>
                   </div>
                 </div>
-                <h3 className={styles.videoTitle}>{video.title}</h3>
+                <h3 className={styles.videoTitle}>{displayTitle}</h3>
               </div>
-            ))}
+              );
+            })}
           </div>
         )}
 

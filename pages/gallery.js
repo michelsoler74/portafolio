@@ -42,27 +42,37 @@ export default function Gallery() {
     loadImages();
   }, []);
 
+  const formatMediaTitle = (rawTitle, fallback) => {
+    if (!rawTitle) return fallback;
+    const cleaned = rawTitle
+      .replace(/_[a-z0-9]{5,7}$/i, "")
+      .replace(/[_-]+/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+    if (!cleaned || /^0\s+\d+/.test(cleaned)) return fallback;
+    return cleaned.charAt(0).toUpperCase() + cleaned.slice(1);
+  };
+
   const renderImage = (image, index) => {
     if (!image?.url) return null;
+    const displayTitle = formatMediaTitle(image.title, `Creación IA #${index + 1}`);
 
     return (
       <div
         key={image.id || index}
         className={styles.imageCard}
-        onClick={() => setSelectedImage(image)}
+        onClick={() => setSelectedImage({ ...image, title: displayTitle })}
       >
         <div className={styles.imageContainer}>
           <Image
             src={image.url}
-            alt={image.title || `Imagen ${index + 1}`}
+            alt={displayTitle}
             fill
             style={{ objectFit: "cover" }}
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           />
         </div>
-        <h3 className={styles.imageTitle}>
-          {image.title || `Imagen ${index + 1}`}
-        </h3>
+        <h3 className={styles.imageTitle}>{displayTitle}</h3>
       </div>
     );
   };

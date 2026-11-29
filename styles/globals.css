@@ -1,14 +1,15 @@
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Roboto+Mono&display=swap");
 
 :root {
+  color-scheme: dark;
   /* Color Scheme */
-  --primary-color: #0070f3;
-  --secondary-color: #6c757d;
-  --background-color: #ffffff;
-  --background-alt-color: #f8f9fa;
-  --text-color: #2d3748;
-  --text-light-color: #718096;
-  --border-color: #e2e8f0;
+  --primary-color: #38bdf8;
+  --secondary-color: #94a3b8;
+  --background-color: #0b1120;
+  --background-alt-color: #111827;
+  --text-color: #f1f5f9;
+  --text-light-color: #94a3b8;
+  --border-color: rgba(148, 163, 184, 0.2);
 
   /* Spacing */
   --space-xs: 0.25rem;
@@ -89,16 +90,6 @@ h2 {
   font-size: 2rem;
   margin-bottom: var(--space-lg);
   position: relative;
-}
-
-h2::after {
-  content: "";
-  position: absolute;
-  bottom: -10px;
-  left: 0;
-  width: 50px;
-  height: 3px;
-  background-color: var(--primary-color);
 }
 
 h3 {

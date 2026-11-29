@@ -30,16 +30,17 @@
 .controls {
   display: flex;
   align-items: center;
-  gap: var(--space-md);
+  gap: var(--space-sm);
+  min-width: 0;
 }
 
 .playButton {
   background: var(--primary-color);
-  color: white;
+  color: #06101f;
   border: none;
   border-radius: 50%;
-  width: 40px;
-  height: 40px;
+  width: 38px;
+  height: 38px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -49,35 +50,38 @@
 }
 
 .playButton:hover {
-  transform: scale(1.1);
+  transform: scale(1.08);
 }
 
 .progressContainer {
   display: flex;
   align-items: center;
-  gap: var(--space-sm);
-  flex-grow: 1;
+  gap: 0.4rem;
+  flex: 1 1 0;
+  min-width: 0;
 }
 
 .progressBar {
-  flex-grow: 1;
+  flex: 1 1 0;
+  min-width: 0;
   height: 4px;
   cursor: pointer;
   accent-color: var(--primary-color);
 }
 
 .time {
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   color: var(--text-light-color);
   font-variant-numeric: tabular-nums;
-  width: 40px;
+  flex-shrink: 0;
 }
 
 .volumeContainer {
   display: flex;
   align-items: center;
   gap: var(--space-xs);
-  width: 100px;
+  width: 72px;
+  flex-shrink: 0;
 }
 
 .volumeButton {
