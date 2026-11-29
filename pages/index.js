@@ -15,6 +15,8 @@ import {
   FaFlask,
 } from "react-icons/fa";
 import AppsShowcase from "../components/AppsShowcase";
+import YouTubeFeed from "../components/YouTubeFeed";
+import { getLatestYouTubeVideos } from "../lib/youtube";
 import {
   SITE_INFO,
   SOCIAL_CHANNELS,
@@ -30,7 +32,7 @@ const CHANNEL_ICONS = {
   github: FaGithub,
 };
 
-export default function Home() {
+export default function Home({ youtubeVideos = [] }) {
   return (
     <div className={styles.container}>
       <Head>
@@ -184,6 +186,9 @@ export default function Home() {
           </div>
         </section>
 
+        {/* LATEST YOUTUBE VIDEOS */}
+        <YouTubeFeed videos={youtubeVideos} />
+
         {/* CREATIVE LAB (Secondary Showcase: Gallery, Videos, Music) */}
         <section
           className={styles.labSection}
@@ -224,4 +229,14 @@ export default function Home() {
       </main>
     </div>
   );
+}
+
+export async function getStaticProps() {
+  const youtubeVideos = await getLatestYouTubeVideos(6);
+  return {
+    props: {
+      youtubeVideos,
+    },
+    revalidate: 1800,
+  };
 }
