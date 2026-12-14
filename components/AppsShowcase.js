@@ -212,6 +212,18 @@ export default function AppsShowcase({ showHeader = true }) {
                     </a>
                   )}
 
+                  {app.tertiaryUrl && (
+                    <a
+                      href={app.tertiaryUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={styles.secondaryBtnSm}
+                    >
+                      <span>{app.tertiaryLabel || "Enlace"}</span>
+                      <FaExternalLinkAlt aria-hidden="true" />
+                    </a>
+                  )}
+
                   {app.liveUrl && app.repoUrl && !app.secondaryUrl && (
                     <a
                       href={app.repoUrl}
